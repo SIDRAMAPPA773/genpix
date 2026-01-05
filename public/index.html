@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    input, button { padding: 10px; margin: 10px; width: 300px; }
+    img { margin-top: 20px; max-width: 100%; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>AI Image Generator</h1>
+  <input type="text" id="prompt" placeholder="Enter your prompt" />
+  <br>
+  <button onclick="generateImage()">Generate</button>
+  <p id="status"></p>
+  <div id="result"></div>
+
+  <script>
+    async function generateImage() {
+      const prompt = document.getElementById("prompt").value;
+      const status = document.getElementById("status");
+      const result = document.getElementById("result");
+
+      if (!prompt) return alert("Please enter a prompt");
+
+      status.innerText = "Generating...";
+      result.innerHTML = "";
+
+      try {
+        const response = await fetch("/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt }),
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+          status.innerText = "Error: " + data.error;
+        } else {
+          status.innerText = "Generated!";
+          const img = document.createElement("img");
+          img.src = data.image;
+          result.appendChild(img);
+        }
+      } catch (err) {
+        status.innerText = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

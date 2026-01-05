@@ -1,0 +1,17 @@
+<input type="text" id="prompt" placeholder="Enter prompt" required>
+<button onclick="generate()">Generate</button>
+
+<script>
+async function generate() {
+  const prompt = document.getElementById("prompt").value;
+
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt })
+  });
+  const data = await res.json();
+
+  window.location.href = `/image/${data.id}`;
+}
+</script>

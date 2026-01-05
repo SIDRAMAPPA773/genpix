@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stored Images</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      width: 100%;
+      max-width: 1400px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .title-box {
+      padding: 10px;
+      font-weight: bold;
+      text-align: center;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    a.generate {
+      margin-top: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🖼️ Stored Generated Images</h1>
+
+<div class="grid">
+<% images.forEach(img => { %>
+  <a hreef=""><div class="card">
+    <a href="/image/<%= img._id %>">
+      <img src="<%= img.image.url %>" alt="">
+    </a>
+    <div class="title-box"><%= img.title %></div>
+  </div>
+  </a>
+<% }) %>
+</div>
+
+<a class="generate" href="/">Generate more</a>
+
+</body>
+</html>
+
